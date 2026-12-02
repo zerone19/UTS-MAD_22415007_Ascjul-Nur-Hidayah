@@ -8,7 +8,7 @@ Aplikasi Android native berbasis Java yang menampilkan karakter Mr. Potato dari 
 
 - **Nama:** Ascjul Nur Hidayah
 - **NIM:** 22415007
-- **Mata Kuliah:** Mobile Application Development
+- **Mata Kuliah:** Pengembangan Apklikasi Mobile
 - **Dosen Pengampu:** Muhammad Avied Bachmid, S.Kom., M.Kom.
 - **Repositori:** [https://github.com/zerone19/UTS-MAD_22415007_Ascjul-Nur-Hidayah](https://github.com/zerone19/UTS-MAD_22415007_Ascjul-Nur-Hidayah)
 
