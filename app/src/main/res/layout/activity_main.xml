@@ -17,8 +17,8 @@
         android:layout_width="0dp"
         android:layout_height="match_parent"
         android:layout_weight="3"
-        android:orientation="vertical"
-        android:gravity="center_horizontal"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
         android:baselineAligned="false"
         android:paddingStart="@dimen/margin_medium"
         android:paddingEnd="@dimen/margin_medium">
@@ -27,7 +27,6 @@
             android:id="@+id/tvNama"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/margin_small"
             android:text="@string/nama_mahasiswa"
             android:textSize="@dimen/text_name"
             android:textColor="@color/text_primary" />
@@ -36,6 +35,7 @@
             android:id="@+id/tvNim"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/margin_medium"
             android:text="@string/nim_mahasiswa"
             android:textSize="@dimen/text_nim"
             android:textColor="@color/text_primary" />
