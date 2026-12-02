@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MrPotato</string>
+
+    <!-- Identitas -->
+    <string name="nama_mahasiswa">Ascjul Nur Hidayah</string>
+    <string name="nim_mahasiswa">22415007</string>
+    <string name="content_desc_foto_profil">Foto profil mahasiswa</string>
+
+    <!-- Label CheckBox -->
+    <string name="cb_arms">Tangan</string>
+    <string name="cb_ears">Telinga</string>
+    <string name="cb_eyes">Mata</string>
+    <string name="cb_eyebrows">Alis</string>
+    <string name="cb_glasses">Kacamata</string>
+    <string name="cb_hat">Topi</string>
+    <string name="cb_mouth">Mulut</string>
+    <string name="cb_mustache">Kumis</string>
+    <string name="cb_nose">Hidung</string>
+    <string name="cb_shoes">Sepatu</string>
+
+    <!-- contentDescription ImageView -->
+    <string name="cd_body">Badan MrPotato</string>
+    <string name="cd_arms">Tangan MrPotato</string>
+    <string name="cd_ears">Telinga MrPotato</string>
+    <string name="cd_eyes">Mata MrPotato</string>
+    <string name="cd_eyebrows">Alis MrPotato</string>
+    <string name="cd_glasses">Kacamata MrPotato</string>
+    <string name="cd_hat">Topi MrPotato</string>
+    <string name="cd_mouth">Mulut MrPotato</string>
+    <string name="cd_mustache">Kumis MrPotato</string>
+    <string name="cd_nose">Hidung MrPotato</string>
+    <string name="cd_shoes">Sepatu MrPotato</string>
+</resources>

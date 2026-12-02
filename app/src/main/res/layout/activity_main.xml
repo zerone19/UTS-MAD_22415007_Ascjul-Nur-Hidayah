@@ -1,0 +1,210 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="horizontal"
+    android:weightSum="10"
+    android:fitsSystemWindows="true"
+    android:baselineAligned="false"
+    android:paddingStart="@dimen/margin_medium"
+    android:paddingEnd="@dimen/margin_medium"
+    android:paddingTop="@dimen/margin_medium"
+    android:paddingBottom="@dimen/margin_medium">
+
+    <!-- Identitas pembuat -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="3"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:baselineAligned="false"
+        android:paddingStart="@dimen/margin_medium"
+        android:paddingEnd="@dimen/margin_medium">
+
+        <TextView
+            android:id="@+id/tvNama"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_small"
+            android:text="@string/nama_mahasiswa"
+            android:textSize="@dimen/text_name"
+            android:textColor="@color/text_primary" />
+
+        <TextView
+            android:id="@+id/tvNim"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/nim_mahasiswa"
+            android:textSize="@dimen/text_nim"
+            android:textColor="@color/text_primary" />
+    </LinearLayout>
+
+    <!-- Karakter + CheckBox -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="7"
+        android:orientation="vertical">
+
+        <FrameLayout
+            android:id="@+id/frameMrPotato"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            tools:ignore="NestedWeights">
+
+            <ImageView
+                android:id="@+id/imgBody"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="@string/cd_body"
+                android:scaleType="fitCenter"
+                android:src="@drawable/body" />
+
+            <ImageView
+                android:id="@+id/imgArms"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="@string/cd_arms"
+                android:scaleType="fitCenter"
+                android:src="@drawable/arms" />
+
+            <ImageView
+                android:id="@+id/imgEars"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="@string/cd_ears"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ears" />
+
+            <ImageView
+                android:id="@+id/imgShoes"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="@string/cd_shoes"
+                android:scaleType="fitCenter"
+                android:src="@drawable/shoes" />
+
+            <ImageView
+                android:id="@+id/imgHat"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="@string/cd_hat"
+                android:scaleType="fitCenter"
+                android:src="@drawable/hat" />
+
+            <ImageView
+                android:id="@+id/imgEyes"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="@string/cd_eyes"
+                android:scaleType="fitCenter"
+                android:src="@drawable/eyes" />
+
+            <ImageView
+                android:id="@+id/imgEyebrows"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="@string/cd_eyebrows"
+                android:scaleType="fitCenter"
+                android:src="@drawable/eyebrows" />
+
+            <ImageView
+                android:id="@+id/imgGlasses"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="@string/cd_glasses"
+                android:scaleType="fitCenter"
+                android:src="@drawable/glasses" />
+
+            <ImageView
+                android:id="@+id/imgNose"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="@string/cd_nose"
+                android:scaleType="fitCenter"
+                android:src="@drawable/nose" />
+
+            <ImageView
+                android:id="@+id/imgMustache"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="@string/cd_mustache"
+                android:scaleType="fitCenter"
+                android:src="@drawable/mustache" />
+
+            <ImageView
+                android:id="@+id/imgMouth"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="@string/cd_mouth"
+                android:scaleType="fitCenter"
+                android:src="@drawable/mouth" />
+        </FrameLayout>
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingTop="@dimen/margin_small">
+
+                <CheckBox
+                    android:id="@+id/cbArms"
+                    style="@style/PartCheckBox"
+                    android:text="@string/cb_arms" />
+
+                <CheckBox
+                    android:id="@+id/cbEars"
+                    style="@style/PartCheckBox"
+                    android:text="@string/cb_ears" />
+
+                <CheckBox
+                    android:id="@+id/cbEyes"
+                    style="@style/PartCheckBox"
+                    android:text="@string/cb_eyes" />
+
+                <CheckBox
+                    android:id="@+id/cbEyebrows"
+                    style="@style/PartCheckBox"
+                    android:text="@string/cb_eyebrows" />
+
+                <CheckBox
+                    android:id="@+id/cbGlasses"
+                    style="@style/PartCheckBox"
+                    android:text="@string/cb_glasses" />
+
+                <CheckBox
+                    android:id="@+id/cbHat"
+                    style="@style/PartCheckBox"
+                    android:text="@string/cb_hat" />
+
+                <CheckBox
+                    android:id="@+id/cbMouth"
+                    style="@style/PartCheckBox"
+                    android:text="@string/cb_mouth" />
+
+                <CheckBox
+                    android:id="@+id/cbMustache"
+                    style="@style/PartCheckBox"
+                    android:text="@string/cb_mustache" />
+
+                <CheckBox
+                    android:id="@+id/cbNose"
+                    style="@style/PartCheckBox"
+                    android:text="@string/cb_nose" />
+
+                <CheckBox
+                    android:id="@+id/cbShoes"
+                    style="@style/PartCheckBox"
+                    android:text="@string/cb_shoes" />
+            </LinearLayout>
+        </ScrollView>
+    </LinearLayout>
+</LinearLayout>

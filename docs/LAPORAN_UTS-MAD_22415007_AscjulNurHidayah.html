@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Laporan UTS MAD - Ascjul Nur Hidayah</title>
+<style>
+@page { size: A4; margin: 2cm 2cm 2cm 2.2cm; }
+body { font-family: Helvetica, Arial, sans-serif; font-size: 10.5pt; line-height: 1.45; color: #222; }
+h1 { font-size: 18pt; text-align: center; margin-bottom: 4pt; }
+h2 { font-size: 14pt; margin-top: 14pt; border-bottom: 1px solid #ccc; padding-bottom: 2pt; }
+h3 { font-size: 11.5pt; margin-top: 12pt; }
+p { text-align: justify; }
+code { font-family: Courier, monospace; font-size: 9pt; background: #f2f2f2; }
+pre { font-family: Courier, monospace; font-size: 8.5pt; background: #f5f5f5;
+      border: 1px solid #ddd; padding: 6pt; white-space: pre-wrap; }
+table { border-collapse: collapse; width: 100%; margin: 6pt 0; font-size: 9pt; }
+th, td { border: 1px solid #999; padding: 4pt; vertical-align: top; }
+th { background: #e8eef7; }
+blockquote { color: #555; border-left: 3px solid #999; padding-left: 8pt; }
+</style></head>
+<body><h1>LAPORAN UJIAN TENGAH SEMESTER</h1>
+<h2>Mobile Application Development</h2>
+<h3>Aplikasi MrPotato</h3>
+<hr />
+<p><strong>Nama:</strong> Ascjul Nur Hidayah
+<strong>NIM:</strong> 22415007
+<strong>Kelas:</strong> [isi kelas]
+<strong>Mata Kuliah:</strong> Mobile Application Development
+<strong>Dosen:</strong> Muhammad Avied Bachmid, S.Kom., M.Kom.
+<strong>Tahun:</strong> 2026</p>
+<p><strong>Link Repositori GitHub:</strong> [isi link repo]
+<strong>Hash Commit Terakhir:</strong> [isi hash commit]
+<strong>Link Video Demo:</strong> [isi link video]</p>
+<div style="page-break-after: always;"></div>
+
+<hr />
+<h2>Bab 1. Pendahuluan dan Analisis Konsep Mobile</h2>
+<h3>1.1 Deskripsi Aplikasi dan Masalah yang Diselesaikan</h3>
+<p>MrPotato adalah aplikasi Android native berbasis Java yang menampilkan karakter Mr. Potato hasil penyusunan sebelas gambar PNG. Setiap bagian tubuh selain badan dapat ditampilkan atau disembunyikan melalui CheckBox, sehingga pengguna dapat mengubah tampilan karakter secara langsung. Di bagian atas layar ditampilkan identitas pembuat berupa foto profil, nama lengkap, dan NIM.</p>
+<p>Masalah yang diselesaikan adalah kebutuhan akan contoh aplikasi sederhana yang melatih penguasaan komponen dasar Android: penyusunan hierarki view, pengelolaan resource, penanganan event CheckBox, pengaturan visibilitas, serta pemberian umpan balik melalui Toast dan Logcat. Aplikasi ini tidak memerlukan database, jaringan, maupun library pihak ketiga.</p>
+<h3>1.2 Daftar Komponen View dan Alasan Pemilihannya</h3>
+<table>
+<thead>
+<tr>
+<th>Komponen</th>
+<th>Jumlah</th>
+<th>Alasan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LinearLayout</code></td>
+<td>3</td>
+<td>Menyusun elemen secara berurutan; root horizontal sesuai ketentuan, sedangkan kolom identitas dan kolom karakter/CheckBox bersifat vertikal.</td>
+</tr>
+<tr>
+<td><code>FrameLayout</code></td>
+<td>1</td>
+<td>Menumpuk sebelas <code>ImageView</code> pada satu titik sehingga membentuk satu karakter utuh.</td>
+</tr>
+<tr>
+<td><code>ImageView</code></td>
+<td>11</td>
+<td>Menampilkan badan dan sepuluh bagian tubuh dari aset PNG.</td>
+</tr>
+<tr>
+<td><code>TextView</code></td>
+<td>2</td>
+<td>Menampilkan nama lengkap dan NIM.</td>
+</tr>
+<tr>
+<td><code>CheckBox</code></td>
+<td>10</td>
+<td>Mengatur tampil/sembunyi setiap bagian tubuh.</td>
+</tr>
+<tr>
+<td><code>ScrollView</code></td>
+<td>1</td>
+<td>Menjaga panel CheckBox tetap dapat digulir pada layar pendek atau mode lanskap.</td>
+</tr>
+</tbody>
+</table>
+<p>Pemilihan komponen disesuaikan dengan kebutuhan minimal pada Tabel 2 PDF: <code>LinearLayout</code> horizontal untuk root, nested <code>LinearLayout</code> untuk identitas, dan <code>FrameLayout</code> untuk karakter.</p>
+<h3>1.3 Perbandingan Pendekatan Pengembangan</h3>
+<table>
+<thead>
+<tr>
+<th>Pendekatan</th>
+<th>Kelebihan</th>
+<th>Kekurangan</th>
+<th>Kesesuaian</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Native (Java/Kotlin)</td>
+<td>Performa terbaik, akses penuh API, ukuran aplikasi relatif kecil</td>
+<td>Khusus satu platform</td>
+<td><strong>Dipilih</strong> karena tugas menetapkan Java native</td>
+</tr>
+<tr>
+<td>Hybrid (WebView)</td>
+<td>Cepat dikembangkan dengan HTML/CSS/JS</td>
+<td>Performa dan integrasi API terbatas</td>
+<td>Tidak sesuai ketentuan</td>
+</tr>
+<tr>
+<td>Cross-platform (Flutter/React Native)</td>
+<td>Satu basis kode untuk banyak platform</td>
+<td>Menambah runtime dan dependensi</td>
+<td>Tidak diperlukan</td>
+</tr>
+<tr>
+<td>Web app</td>
+<td>Mudah diakses lewat browser</td>
+<td>Bukan aplikasi Android native, tanpa akses penuh perangkat</td>
+<td>Tidak sesuai</td>
+</tr>
+</tbody>
+</table>
+<p>Project ini dibuat dengan pendekatan <strong>native Java</strong> karena PDF secara eksplisit menetapkan proyek Android Studio berbahasa Java dengan satu <code>MainActivity</code>, sehingga pendekatan lain justru menyimpang dari ketentuan.</p>
+<h3>1.4 Ekosistem Android yang Ditargetkan</h3>
+<ul>
+<li><strong>minSdk 24 (Android 7.0 Nougat):</strong> ditetapkan PDF. API 24 dipilih agar aplikasi tetap dapat berjalan pada perangkat lama namun masih mendukung komponen yang digunakan.</li>
+<li><strong>compileSdk dan targetSdk 36:</strong> mengikuti platform SDK yang terpasang pada lingkungan pengembangan. Penggunaan targetSdk terbaru mengurangi mode kompatibilitas dan memastikan perilaku aplikasi sesuai versi Android modern.</li>
+<li><strong>Bahasa Java</strong> dengan <code>AppCompatActivity</code> dari AndroidX AppCompat agar tema dan kompatibilitas lintas versi terjaga.</li>
+</ul>
+<h3>1.5 Tema Warna dan Struktur Layout</h3>
+<p>Tema warna menggunakan palet biru sebagai warna primer (<code>#1976D2</code>), biru gelap (<code>#1565C0</code>) untuk status bar, dan kuning (<code>#FFC107</code>) sebagai aksen. Warna didefinisikan terpusat di <code>colors.xml</code> dan diterapkan melalui <code>themes.xml</code>, sehingga tidak ada warna hard-coded di layout.</p>
+<p>Struktur layout menggunakan root <code>LinearLayout</code> horizontal dengan <code>weightSum</code> 10. Kolom identitas diberi bobot 3, sedangkan kolom karakter dan CheckBox diberi bobot 7. Kolom kanan dibagi lagi secara vertikal: <code>FrameLayout</code> untuk karakter (bobot 1) dan <code>ScrollView</code> berisi sepuluh CheckBox (bobot 1). Pembagian ini menjaga tampilan tetap rapi pada orientasi potret maupun lanskap.</p>
+<hr />
+<div style="page-break-before: always;"></div>
+
+<h2>Bab 2. Perancangan Layout</h2>
+<h3>2.1 Wireframe</h3>
+<p><strong>Orientasi potret</strong></p>
+<pre><code>+-------------------------------------+
+|              MrPotato               |  &lt;- ActionBar
++--------------+----------------------+
+|  [Foto]      |                      |
+|  Nama        |      Karakter        |
+|  NIM         |      MrPotato        |
+|              |      (FrameLayout)   |
+|              +----------------------+
+|              | [x] Tangan           |
+|              | [x] Telinga          |
+|              | [x] Mata             |
+|              | [x] Alis             |
+|              | [x] Kacamata         |
+|              | [x] Topi             |
+|              | [x] Mulut            |
+|              | [x] Kumis            |
+|              | [x] Hidung           |
+|              | [x] Sepatu           |
++--------------+----------------------+
+</code></pre>
+<p><strong>Orientasi lanskap</strong></p>
+<pre><code>+-------------------------------------------------------+
+|                      MrPotato                         |
++--------------+--------------------+-------------------+
+|  [Foto]      |                    | [x] Tangan        |
+|  Nama        |   Karakter         | [x] Telinga       |
+|  NIM         |   MrPotato         | [x] Mata          |
+|              |                    | [x] Alis          |
+|              |                    | [x] Kacamata      |
+|              |                    | [x] Topi          |
+|              |                    | [x] Mulut         |
+|              |                    | [x] Kumis         |
+|              |                    | [x] Hidung        |
+|              |                    | [x] Sepatu        |
++--------------+--------------------+-------------------+
+</code></pre>
+<h3>2.2 Hierarki View (View Tree)</h3>
+<pre><code>LinearLayout (root, horizontal, weightSum=10)
+|-- LinearLayout (identitas, vertical, weight=3, gravity=center_horizontal)
+|   |-- ImageView  @+id/imgProfil
+|   |-- TextView   @+id/tvNama
+|   `-- TextView   @+id/tvNim
+`-- LinearLayout (vertical, weight=7)
+    |-- FrameLayout @+id/frameMrPotato (weight=1)
+    |   |-- ImageView @+id/imgBody
+    |   |-- ImageView @+id/imgArms
+    |   |-- ImageView @+id/imgEars
+    |   |-- ImageView @+id/imgShoes
+    |   |-- ImageView @+id/imgHat
+    |   |-- ImageView @+id/imgEyes
+    |   |-- ImageView @+id/imgEyebrows
+    |   |-- ImageView @+id/imgGlasses
+    |   |-- ImageView @+id/imgNose
+    |   |-- ImageView @+id/imgMustache
+    |   `-- ImageView @+id/imgMouth
+    `-- ScrollView (weight=1)
+        `-- LinearLayout (vertical)
+            |-- CheckBox @+id/cbArms
+            |-- CheckBox @+id/cbEars
+            |-- CheckBox @+id/cbEyes
+            |-- CheckBox @+id/cbEyebrows
+            |-- CheckBox @+id/cbGlasses
+            |-- CheckBox @+id/cbHat
+            |-- CheckBox @+id/cbMouth
+            |-- CheckBox @+id/cbMustache
+            |-- CheckBox @+id/cbNose
+            `-- CheckBox @+id/cbShoes
+</code></pre>
+<h3>2.3 Tabel Pemetaan Bagian Tubuh</h3>
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Bagian Tubuh</th>
+<th>File Aset</th>
+<th>ImageView</th>
+<th>CheckBox</th>
+<th>Teks Toast</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Badan</td>
+<td><code>body.png</code></td>
+<td><code>imgBody</code></td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Tangan</td>
+<td><code>arms.png</code></td>
+<td><code>imgArms</code></td>
+<td><code>cbArms</code></td>
+<td>Tangan ditampilkan / disembunyikan</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Telinga</td>
+<td><code>ears.png</code></td>
+<td><code>imgEars</code></td>
+<td><code>cbEars</code></td>
+<td>Telinga ditampilkan / disembunyikan</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Mata</td>
+<td><code>eyes.png</code></td>
+<td><code>imgEyes</code></td>
+<td><code>cbEyes</code></td>
+<td>Mata ditampilkan / disembunyikan</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Alis</td>
+<td><code>eyebrows.png</code></td>
+<td><code>imgEyebrows</code></td>
+<td><code>cbEyebrows</code></td>
+<td>Alis ditampilkan / disembunyikan</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Kacamata</td>
+<td><code>glasses.png</code></td>
+<td><code>imgGlasses</code></td>
+<td><code>cbGlasses</code></td>
+<td>Kacamata ditampilkan / disembunyikan</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Topi</td>
+<td><code>hat.png</code></td>
+<td><code>imgHat</code></td>
+<td><code>cbHat</code></td>
+<td>Topi ditampilkan / disembunyikan</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Mulut</td>
+<td><code>mouth.png</code></td>
+<td><code>imgMouth</code></td>
+<td><code>cbMouth</code></td>
+<td>Mulut ditampilkan / disembunyikan</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Kumis</td>
+<td><code>mustache.png</code></td>
+<td><code>imgMustache</code></td>
+<td><code>cbMustache</code></td>
+<td>Kumis ditampilkan / disembunyikan</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Hidung</td>
+<td><code>nose.png</code></td>
+<td><code>imgNose</code></td>
+<td><code>cbNose</code></td>
+<td>Hidung ditampilkan / disembunyikan</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Sepatu</td>
+<td><code>shoes.png</code></td>
+<td><code>imgShoes</code></td>
+<td><code>cbShoes</code></td>
+<td>Sepatu ditampilkan / disembunyikan</td>
+</tr>
+</tbody>
+</table>
+<h3>2.4 Urutan Tumpukan Gambar</h3>
+<p>Urutan dari belakang ke depan:</p>
+<pre><code>body -&gt; arms -&gt; ears -&gt; shoes -&gt; hat -&gt; eyes -&gt; eyebrows -&gt; glasses -&gt; nose -&gt; mustache -&gt; mouth
+</code></pre>
+<p>Alasan: badan menjadi dasar siluet; tangan, telinga, dan sepatu berada dekat badan; topi berada di atas badan; elemen wajah (mata, alis, kacamata, hidung, kumis, mulut) diletakkan paling depan agar tetap terbaca dan tidak tertutup bagian lain. Seluruh PNG memiliki kanvas yang sama (367x428 px) sehingga dapat ditumpuk tanpa mengubah ukuran file.</p>
+<hr />
+<div style="page-break-before: always;"></div>
+
+<h2>Bab 3. Implementasi</h2>
+<h3>3.1 Struktur Proyek</h3>
+<pre><code>MrPotato/
+|-- app/
+|   |-- build.gradle
+|   `-- src/main/
+|       |-- AndroidManifest.xml
+|       |-- java/com/ascjul/mrpotato/MainActivity.java
+|       `-- res/
+|           |-- drawable/   (11 PNG + foto profil)
+|           |-- layout/activity_main.xml
+|           `-- values/     (strings.xml, colors.xml, dimens.xml, themes.xml, styles.xml)
+|-- build.gradle
+|-- settings.gradle
+|-- gradle.properties
+`-- gradlew / gradlew.bat
+</code></pre>
+<h3>3.2 Resource</h3>
+<p>Semua teks disimpan di <code>strings.xml</code>, warna di <code>colors.xml</code>, ukuran di <code>dimens.xml</code>, dan minimal satu style dipakai ulang. Contoh <code>dimens.xml</code>:</p>
+<pre><code class="language-xml">&lt;dimen name=&quot;margin_small&quot;&gt;8dp&lt;/dimen&gt;
+&lt;dimen name=&quot;margin_medium&quot;&gt;16dp&lt;/dimen&gt;
+&lt;dimen name=&quot;photo_size&quot;&gt;80dp&lt;/dimen&gt;
+&lt;dimen name=&quot;text_name&quot;&gt;18sp&lt;/dimen&gt;
+&lt;dimen name=&quot;text_nim&quot;&gt;14sp&lt;/dimen&gt;
+&lt;dimen name=&quot;text_checkbox&quot;&gt;16sp&lt;/dimen&gt;
+</code></pre>
+<p>Style <code>PartCheckBox</code> dipakai oleh kesepuluh CheckBox:</p>
+<pre><code class="language-xml">&lt;style name=&quot;PartCheckBox&quot;&gt;
+    &lt;item name=&quot;android:layout_width&quot;&gt;match_parent&lt;/item&gt;
+    &lt;item name=&quot;android:layout_height&quot;&gt;wrap_content&lt;/item&gt;
+    &lt;item name=&quot;android:minWidth&quot;&gt;48dp&lt;/item&gt;
+    &lt;item name=&quot;android:minHeight&quot;&gt;48dp&lt;/item&gt;
+    &lt;item name=&quot;android:gravity&quot;&gt;center_vertical&lt;/item&gt;
+    &lt;item name=&quot;android:textSize&quot;&gt;@dimen/text_checkbox&lt;/item&gt;
+&lt;/style&gt;
+</code></pre>
+<p>Dengan cara ini tidak ada teks, warna, atau ukuran yang ditulis langsung di layout.</p>
+<h3>3.3 Pengambilan Referensi View</h3>
+<pre><code class="language-java">private void bindViews() {
+    tvNama = findViewById(R.id.tvNama);
+    tvNim = findViewById(R.id.tvNim);
+
+    imgArms = findViewById(R.id.imgArms);
+    // ... (ImageView lainnya)
+
+    cbArms = findViewById(R.id.cbArms);
+    // ... (CheckBox lainnya)
+}
+</code></pre>
+<p>Penjelasan: <code>findViewById</code> menghubungkan objek Java dengan view yang didefinisikan di <code>activity_main.xml</code>. Referensi disimpan sebagai field agar dapat dipakai ulang oleh listener tanpa mencari view berulang kali.</p>
+<h3>3.4 Listener CheckBox</h3>
+<pre><code class="language-java">private void bindToggle(CheckBox checkBox, ImageView imageView, String namaBagian) {
+    checkBox.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+        @Override
+        public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+            imageView.setVisibility(isChecked ? View.VISIBLE : View.GONE);
+            String pesan = namaBagian + (isChecked ? &quot; ditampilkan&quot; : &quot; disembunyikan&quot;);
+            Toast.makeText(MainActivity.this, pesan, Toast.LENGTH_SHORT).show();
+            Log.d(TAG, pesan);
+        }
+    });
+}
+</code></pre>
+<p>Penjelasan: setiap CheckBox memakai <code>setOnCheckedChangeListener</code>. Helper <code>bindToggle</code> dipanggil sepuluh kali dengan pasangan CheckBox dan ImageView yang berbeda, sehingga kode tidak berulang tanpa alasan dan tetap mudah dibaca. Parameter <code>namaBagian</code> berasal dari <code>strings.xml</code> melalui <code>getString(...)</code>.</p>
+<h3>3.5 Pengaturan Visibilitas</h3>
+<pre><code class="language-java">imageView.setVisibility(isChecked ? View.VISIBLE : View.GONE);
+</code></pre>
+<p>Project ini memilih <strong><code>GONE</code></strong> ketika bagian tubuh disembunyikan. Alasannya: pada <code>FrameLayout</code> hasil visual <code>GONE</code> sama dengan <code>INVISIBLE</code>, tetapi <code>GONE</code> juga mengeluarkan view dari perhitungan layout dan hit-testing. Karena semua gambar ditumpuk pada satu titik, tidak ada pergeseran posisi bagian lain saat salah satu gambar disembunyikan.</p>
+<h3>3.6 Toast dan Log.d</h3>
+<pre><code class="language-java">Toast.makeText(MainActivity.this, pesan, Toast.LENGTH_SHORT).show();
+Log.d(TAG, pesan);
+</code></pre>
+<p>Toast memberi umpan balik singkat kepada pengguna, misalnya "Topi disembunyikan". <code>Log.d</code> mencatat perubahan yang sama ke Logcat dengan tag <code>MrPotato</code>, sehingga proses dapat diverifikasi saat pengujian.</p>
+<h3>3.7 Log Siklus Hidup Activity</h3>
+<pre><code class="language-java">@Override
+protected void onCreate(Bundle savedInstanceState) {
+    super.onCreate(savedInstanceState);
+    setContentView(R.layout.activity_main);
+    Log.d(TAG, &quot;onCreate&quot;);
+    // ...
+}
+
+@Override
+protected void onStart() {
+    super.onStart();
+    Log.d(TAG, &quot;onStart&quot;);
+}
+
+@Override
+protected void onResume() {
+    super.onResume();
+    Log.d(TAG, &quot;onResume&quot;);
+}
+
+@Override
+protected void onPause() {
+    super.onPause();
+    Log.d(TAG, &quot;onPause&quot;);
+}
+
+@Override
+protected void onStop() {
+    super.onStop();
+    Log.d(TAG, &quot;onStop&quot;);
+}
+
+@Override
+protected void onDestroy() {
+    super.onDestroy();
+    Log.d(TAG, &quot;onDestroy&quot;);
+}
+</code></pre>
+<p>Penjelasan: log pada setiap metode siklus hidup memudahkan pemantauan urutan <code>onCreate -&gt; onStart -&gt; onResume -&gt; onPause -&gt; onStop -&gt; onDestroy</code> saat aplikasi dibuka, dipindah ke background, diputar, atau ditutup.</p>
+<h3>3.8 Alur Kerja Satu CheckBox</h3>
+<p>Contoh <code>cbHat</code>:</p>
+<ol>
+<li>Saat <code>onCreate</code>, <code>setInitialState()</code> memanggil <code>cbHat.setChecked(true)</code> sehingga topi tampil.</li>
+<li>Listener dipasang melalui <code>bindToggle(cbHat, imgHat, "Topi")</code>.</li>
+<li>Pengguna menghapus centang <code>cbHat</code>.</li>
+<li><code>onCheckedChanged</code> menerima <code>isChecked = false</code>.</li>
+<li><code>imgHat.setVisibility(View.GONE)</code> menyembunyikan topi.</li>
+<li>Toast "Topi disembunyikan" muncul dan <code>Log.d</code> mencatatnya.</li>
+<li>Saat dicentang kembali, <code>isChecked = true</code>, <code>imgHat</code> kembali <code>VISIBLE</code>, dan Toast "Topi ditampilkan" muncul.</li>
+</ol>
+<h3>3.9 Pengujian</h3>
+<table>
+<thead>
+<tr>
+<th>Uji</th>
+<th>Langkah</th>
+<th>Hasil yang Diharapkan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kondisi awal</td>
+<td>Buka aplikasi</td>
+<td>Semua CheckBox tercentang, karakter lengkap</td>
+</tr>
+<tr>
+<td>Sembunyikan</td>
+<td>Hapus centang salah satu CheckBox</td>
+<td>Bagian hilang, Toast muncul, Logcat mencatat</td>
+</tr>
+<tr>
+<td>Tampilkan</td>
+<td>Centang kembali</td>
+<td>Bagian muncul, Toast muncul</td>
+</tr>
+<tr>
+<td>Berulang</td>
+<td>Toggle 5x per bagian</td>
+<td>Tidak crash, status konsisten</td>
+</tr>
+<tr>
+<td>Rotasi</td>
+<td>Putar layar potret / lanskap</td>
+<td>Layout tidak terpotong, status tetap</td>
+</tr>
+<tr>
+<td>Siklus hidup</td>
+<td>Tekan Home lalu buka lagi</td>
+<td>Logcat menampilkan onPause/onStop/onStart/onResume</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Lampiran screenshot Logcat dan aplikasi ditambahkan sebelum pengumpulan.</p>
+</blockquote>
+<hr />
+<div style="page-break-before: always;"></div>
+
+<h2>Bab 5. Penutup</h2>
+<h3>5.1 Kesimpulan</h3>
+<p>Aplikasi MrPotato berhasil dibangun sebagai aplikasi Android native Java satu Activity. Karakter disusun dari sebelas PNG di dalam <code>FrameLayout</code>, dan sepuluh CheckBox mengatur tampil/sembunyi setiap bagian tubuh menggunakan <code>setVisibility</code>. Setiap perubahan memberikan umpan balik melalui Toast dan <code>Log.d</code>, sedangkan siklus hidup Activity tercatat di Logcat. Seluruh teks, warna, dan ukuran dikelola melalui resource, dan layout tetap rapi pada orientasi potret maupun lanskap.</p>
+<h3>5.2 Kendala yang Dihadapi</h3>
+<ul>
+<li>Menentukan urutan tumpukan gambar agar wajah tidak tertutup bagian lain.</li>
+<li>Menjaga panel CheckBox tetap terlihat pada layar lanskap yang pendek, sehingga digunakan <code>ScrollView</code>.</li>
+<li>Menyesuaikan konfigurasi Gradle dan SDK dengan lingkungan Android Studio yang tersedia.</li>
+<li>Memastikan touch target CheckBox memenuhi ukuran minimum 48dp.</li>
+</ul>
+<h3>5.3 Refleksi Pembelajaran</h3>
+<p>Melalui project ini saya memahami bahwa aplikasi Android sederhana pun menuntut perencanaan hierarki view yang baik. Saya belajar menghubungkan layout XML dengan kode Java, mengelola event CheckBox, memilih <code>GONE</code>/<code>INVISIBLE</code>, serta memanfaatkan Toast dan Logcat untuk memverifikasi perilaku aplikasi. Saya juga belajar bahwa penggunaan resource terpusat membuat kode lebih rapi dan mudah diubah.</p>
+<hr />
+<div style="page-break-before: always;"></div>
+
+<h2>Daftar Pustaka</h2>
+<ol>
+<li>Android Developers. <em>App resources overview</em>. https://developer.android.com/guide/topics/resources</li>
+<li>Android Developers. <em>Layouts</em>. https://developer.android.com/develop/ui/views/layout/declaring-layout</li>
+<li>Android Developers. <em>Create a UI with layouts</em>. https://developer.android.com/develop/ui/views/layout</li>
+<li>Android Developers. <em>The activity lifecycle</em>. https://developer.android.com/guide/components/activities/activity-lifecycle</li>
+<li>Android Developers. <em>Toast</em>. https://developer.android.com/guide/topics/ui/notifiers/toasts</li>
+<li>Android Developers. <em>Logging</em>. https://developer.android.com/reference/android/util/Log</li>
+<li>Materi kuliah Mobile Application Development, pertemuan 1-7.</li>
+</ol>
+<hr />
+<div style="page-break-before: always;"></div>
+
+<h2>Lampiran</h2>
+<h3>A. Link Repositori GitHub</h3>
+<p>[isi link repo publik <code>UTS-MAD_22415007_AscjulNurHidayah</code>]</p>
+<h3>B. Link Video Demo</h3>
+<p>[isi link video screen record 1-2 menit]</p>
+<h3>C. Pernyataan Orisinalitas</h3>
+<p>Saya yang bertanda tangan di bawah ini, nama: <strong>Ascjul Nur Hidayah</strong>, NIM: <strong>22415007</strong>, menyatakan bahwa project UTS Pengembangan Aplikasi Perangkat Mobile ini adalah hasil karya saya sendiri. Sumber rujukan dan bantuan alat telah saya cantumkan. Saya bersedia menerima sanksi akademik apabila pernyataan ini tidak benar.</p>
+<p>Kendari, <strong><em>_</em></strong><strong><em>_</em></strong> 2026
+Tanda tangan: <strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong>_</p></body></html>
